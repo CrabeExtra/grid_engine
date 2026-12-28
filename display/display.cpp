@@ -1,6 +1,6 @@
 #include "display.hpp"
 #include "window.hpp"
-
+#include <stdexcept>
 
 void Display::drawGrid(Grid& g) {
     if(g.getAbsoluteCoords().size() < 1) return;
@@ -110,7 +110,7 @@ void Display::render() {
         if(rootGrids.empty()) {
             Log::warning(std::to_string(rootGrids.size()) + " root grids built.");
             Log::warning("No root grids to render.");
-            throw std::exception("Rendering error. See logs.");
+            throw std::runtime_error("Rendering error. See logs.");
         }
         
         if(!getDrawId().empty()) {
@@ -118,8 +118,8 @@ void Display::render() {
             if(activeGridIndex >= rootGrids.size()) {
                 Log::error("Attempting to access active grid out of bounds.");
                 Log::error("Active grid: " + std::to_string(activeGridIndex));
-                Log::error("Maximum active grid: " + rootGrids.size());
-                throw std::exception("Rendering error. See logs.");
+                Log::error(&"Maximum active grid: " [ rootGrids.size()]);
+                throw std::runtime_error("Rendering error. See logs.");
             }
 
             auto& map = rootGrids[activeGridIndex]; // if this errors it will catch anyway.
@@ -128,7 +128,7 @@ void Display::render() {
             if(mapEntry == map.end()) {
                 Log::error("RootGrids improperly initialised. RootGrid entirely missing during rendering.");
                 Log::error("Draw ID: " + getDrawId());
-                throw std::exception("Rendering error. See logs.");
+                throw std::runtime_error("Rendering error. See logs.");
             }
 
             Grid* g = mapEntry->second;
@@ -136,7 +136,7 @@ void Display::render() {
             if(g == nullptr) {
                 Log::error("RootGrid null during rendering.");
                 Log::error("Draw ID: " + getDrawId());
-                throw std::exception("Rendering error. See logs.");
+                throw std::runtime_error("Rendering error. See logs.");
             }
             
             drawGrid(*g); // draw the grid.
@@ -145,7 +145,7 @@ void Display::render() {
         }
 
         
-    } catch(const std::exception& e) {
+    } catch(const std::runtime_error& e) {
         std::string msg = std::string("Exception: ") + e.what();
         Log::error(msg);
     }

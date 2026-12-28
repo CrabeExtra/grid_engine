@@ -4,9 +4,6 @@
 
 #include "log.hpp"
 
-
-
-
 void Log::trimLogFile(const std::string& filename)
 {
     std::ifstream in(filename);

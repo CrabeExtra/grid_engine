@@ -12,14 +12,18 @@ class Display
 {
     public:
         Display(
+            #ifdef _WIN32
             HINSTANCE hInstance, 
             int nCmdShow,
+            #endif
             int screenWidth = Window::WINDOW_WIDTH,
             int screenHeight = Window::WINDOW_HEIGHT
         ) : 
             window(
+                #ifdef _WIN32
                 hInstance, 
                 nCmdShow, 
+                #endif
                 [this](){ this->render(); }, // TODO: remember to parse along 'this' from App: [this]() { this->render(); }, 
                 [this](float width, float height) { this->onResize(width, height); } ,// as above: [this](float width, float height) { this->onResize(width, height); }
                 [this](int x, int y) { this->onMouseMove(x, y); }, // 'this' is display from here.

@@ -4,13 +4,8 @@
 #include <optional>
 #include <vector>
 #include <functional>
-#include <d2d1.h>
-#include <d2d1helper.h>
-
-#include "Windows.h"
+#include <cstdint>
 #include "key.hpp"
-
-
 
 /**
  * Generic Window class. This is kept OS and rendering API agnostic. Just contains interface required for the grid system. These functions
@@ -21,12 +16,14 @@ class Window {
         static inline int WINDOW_WIDTH = 1000;
         static inline int WINDOW_HEIGHT = 480;
 
-        int X = CW_USEDEFAULT;
-        int Y = CW_USEDEFAULT;
+        int X = 0;
+        int Y = 0;
         // core window initialisationa and loop. (might need to revisit these types when making OS agnostic - specifically when looking into Linux implementation)
         Window(
-            HINSTANCE hInstance,
-            int nCmdShow, 
+            #ifdef _WIN32
+                HINSTANCE hInstance,
+                int nCmdShow,
+            #endif 
             std::function<void()> render, 
             std::optional<std::function<void(float width, float height)>> onResize,
             std::optional<std::function<void(int x, int y)>> onMouseMove,
@@ -35,9 +32,17 @@ class Window {
             std::optional<std::function<void(Key k)>> onKeyDown,
             std::optional<std::function<void(Key k)>> onKeyUp
         );
+        
+        // windows specific definitions.
+        #ifdef _WIN32
         static LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
         LRESULT handleMessage(UINT msg, WPARAM wParam, LPARAM lParam);
-        void createWindow();
+        
+        #else // linux alternatives.
+        
+        #endif
+        
+        void createWindow(const std::string& title = "Grid Engine");
         void showWindow();
         void messageLoop();
         // window helpers
@@ -51,8 +56,7 @@ class Window {
         void text(float left, float top, float right, float bottom, std::string text);
         void beginDraw();
         void endDraw();
-        void loadImage(LPCWSTR fileName);
-        void invalidateDraw(const RECT* rect = nullptr);
+        void invalidateDraw(int left = 0, int top = 0, int right = 0, int bottom = 0);
         void render();
 
 

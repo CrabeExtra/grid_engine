@@ -35,10 +35,10 @@ Window::Window(
     impl->onKeyUp = *onKeyUp;
 }
 
-void Window::createWindow() {
+void Window::createWindow(const std::string& title) {
 
     // Register the window class.
-    const wchar_t CLASS_NAME[]  = L"Map_Editor"; // name of my window.
+    const wchar_t CLASS_NAME[]  = L"Map_Editor"; // name of my window. TODO: make this passed from app code (title). I really don't want to have to change the library per deployment.
 
     WNDCLASSW wc = { }; // this holds all information regarding the window - style, icon, cursor, background
 

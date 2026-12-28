@@ -1,4 +1,11 @@
 
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+#include <string>
+#include <vector>
+
 class Grid;
 
 enum class BorderShape {
@@ -15,12 +22,12 @@ enum class GridDirection {
 
 struct GridStyle {
     GridDirection gridDirection = GridDirection::Row;
-    uint32_t background_color = NULL;
-    uint32_t border_color = NULL;
+    uint32_t background_color = 0;
+    uint32_t border_color = 0;
     std::string text = "";
     BorderShape borderShape = BorderShape::Rectangle;
-    float border_radius_width = NULL;
-    float border_radius_height = NULL;
+    float border_radius_width = 0;
+    float border_radius_height = 0;
 };
 
 struct GridSize {

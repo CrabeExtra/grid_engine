@@ -174,6 +174,12 @@ void Window::loadImage(LPCWSTR fileName) {
     decoder->Release();
 }
 
-void Window::invalidateDraw(const RECT* rect) {
+void Window::invalidateDraw(int left, int top, int right, int bottom) {
+    if (left == 0 && top == 0 && right == 0 && bottom == 0) {
+        InvalidateRect(hwnd, nullptr, FALSE);
+        return;
+    }
+
+    RECT rect{ left, top, right, bottom };
     InvalidateRect(impl->hwnd, rect, FALSE);
 }

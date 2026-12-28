@@ -14,25 +14,10 @@ class Log {
         
         static std::string getTimestamp()
         {
-            auto now = std::chrono::system_clock::now();
-            auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
-                now.time_since_epoch()
-            ) % 1000;
+            auto now = std::chrono::floor<std::chrono::milliseconds>(std::chrono::system_clock::now());
+            std::chrono::zoned_time local_time{std::chrono::current_zone(), now};
 
-            auto time = std::chrono::system_clock::to_time_t(now);
-
-            std::tm tm{};
-            localtime_s(&tm, &time);
-
-            return std::format("{:04}/{:02}/{:02}/{:02}:{:02}:{:02}.{:03}",
-                tm.tm_year + 1900,
-                tm.tm_mon + 1,
-                tm.tm_mday,
-                tm.tm_hour,
-                tm.tm_min,
-                tm.tm_sec,
-                ms.count()
-            );
+            return std::format("{:%Y/%m/%d/%H:%M:%S}", local_time);
         }
 
         static void info(const std::string& message) {

@@ -1,4 +1,3 @@
-#include "grid.hpp"
 #include "display.hpp"
 
 struct DrawerConfig {

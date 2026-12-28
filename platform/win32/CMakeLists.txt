@@ -5,10 +5,12 @@ add_library(win_platform
 )
 
 target_link_libraries(win_platform
-    d2d1
-    dxgi
-    dwrite
-    app
+    PRIVATE
+        d2d1
+        dxgi
+        dwrite
+    PUBLIC
+        app
 )
 
 target_include_directories(win_platform PUBLIC
