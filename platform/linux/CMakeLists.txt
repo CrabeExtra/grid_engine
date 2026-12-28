@@ -19,6 +19,7 @@ add_custom_command(
 add_library(lin_platform
     window.cpp
     window_draw.cpp
+    window_listeners.cpp
     xdg-shell-protocol.c
     xdg-shell-client-protocol.h
     lin_key_converter.cpp
