@@ -1,20 +1,7 @@
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(WAYLAND REQUIRED IMPORTED_TARGET wayland-client)
-pkg_get_variable(WAYLAND_PROTOCOLS_DIR wayland-protocols pkgdatadir)
-find_program(WAYLAND_SCANNER wayland-scanner REQUIRED)
 find_package(Vulkan REQUIRED)
-
-set(XDG_SHELL_XML "${WAYLAND_PROTOCOLS_DIR}/stable/xdg-shell/xdg-shell.xml")
-set(XDG_SHELL_HEADER "${CMAKE_CURRENT_BINARY_DIR}/xdg-shell-client-protocol.h")
-set(XDG_SHELL_SOURCE "${CMAKE_CURRENT_BINARY_DIR}/xdg-shell-protocol.c")
-
-add_custom_command(
-    OUTPUT "${XDG_SHELL_HEADER}" "${XDG_SHELL_SOURCE}"
-    COMMAND "${WAYLAND_SCANNER}" client-header "${XDG_SHELL_XML}" "${XDG_SHELL_HEADER}"
-    COMMAND "${WAYLAND_SCANNER}" private-code "${XDG_SHELL_XML}" "${XDG_SHELL_SOURCE}"
-    DEPENDS "${XDG_SHELL_XML}"
-    VERBATIM
-)
+# TODO: sort out installing wayland xdg protocols automatically on build instead of including in src.
 
 add_library(lin_platform
     window.cpp
